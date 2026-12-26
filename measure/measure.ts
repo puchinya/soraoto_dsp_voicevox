@@ -24,14 +24,14 @@ for (const [name, type] of Object.entries({ chromium, firefox })) {
     const site = await serve(shared), browser = await type.launch(), page = await browser.newPage();
     await page.goto(site.url);
     const made: any = await page.evaluate((m) => new Promise((resolve) => {
-      const w = new Worker("/measure/worker.js", { type: "module" }), timer = setTimeout(() => resolve({ error: "no answer in 10 minutes" }), 600_000);
+      const w = new Worker("/measure/worker.js", { type: "module" }), timer = setTimeout(() => resolve({ error: "no answer in a minute" }), 60_000);
       w.onmessage = (e) => { clearTimeout(timer); resolve(e.data); }; w.onerror = (e) => { clearTimeout(timer); resolve({ error: e.message || "the worker failed" }); }; w.postMessage(m);
     }), { threads, seconds: [5, 10], singer: 3000, teacher: 6000 });
-    all.push({ browser: name, version: browser.version(), shared, ...made });
+    console.log(new Date().toISOString().slice(14, 19)); all.push({ browser: name, version: browser.version(), shared, ...made });
     console.log(name, `shared=${shared} threads=${threads}`, made.error ?? JSON.stringify({ times: made.times, MiB: Object.values<number>(made.memory).map((b) => b >> 20), runs: made.runs.map((r: any) => [r.length, r.share, r.peak, r.sound]) }));
     await browser.close(); site.close();
   }
 }
-const sizes = Object.fromEntries(await Promise.all(["voicevox.js", "wasm_browser_api_example.wasm", "libvoicevox_onnxruntime.so"].map(async (n) => { const b = await readFile(new URL(`build/out/${n}`, root)); return [n, { bytes: b.length, brotli: brotliCompressSync(b).length }]; })));
+const sizes = Object.fromEntries(await Promise.all(["voicevox.js", "voicevox.wasm", "libvoicevox_onnxruntime.so"].map(async (n) => { const b = await readFile(new URL(`build/out/${n}`, root)); return [n, { bytes: b.length, brotli: brotliCompressSync(b).length }]; })));
 console.log(sizes);
 await writeFile(new URL("build/measured.json", root), JSON.stringify({ sizes, all }, null, 1));

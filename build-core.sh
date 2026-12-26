@@ -30,8 +30,9 @@ export CARGO_TARGET_WASM32_UNKNOWN_EMSCRIPTEN_RUSTFLAGS="$flags"
 
 rm -rf "$out"; mkdir -p "$out"
 made=$core/target/wasm32-unknown-emscripten/c-api
-cp "$made/wasm_browser_api_example.wasm" "$out/"
-cp "$made/wasm_browser_api_example.js" "$out/voicevox.js"
+cp "$made/wasm_browser_api_example.wasm" "$out/voicevox.wasm"
+# The threads load this file again by its name.
+sed 's/wasm_browser_api_example/voicevox/g' "$made/wasm_browser_api_example.js" > "$out/voicevox.js"
 cp build/libvoicevox_onnxruntime.so build/*.onnxruntime.txt "$out/"
 cp "$core/LICENSE" "$out/LICENSE.voicevox_core.txt"
 (cd "$core" && cargo "+$TOOLCHAIN" tree --locked -p voicevox_core_wasm --target wasm32-unknown-emscripten -e normal --prefix none -f '{p} {l}' | sed 's/ (\*)$//' | sort -u) > "$out/crates.txt"

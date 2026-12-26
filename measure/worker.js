@@ -15,7 +15,7 @@ self.onmessage = async ({ data: { threads, seconds, singer, teacher } }) => {
     const times = {}, t = async (name, f) => { const from = now(), made = await f(); times[name] = Math.round(now() - from); return made; };
     const files = await t("fetch", async () => ({ so: await bytes("libvoicevox_onnxruntime.so"), voice: await bytes("sample.vvm") }));
     const { default: create } = await import(new URL("voicevox.js", base));
-    const said = [], core = await t("core", () => create({ noInitialRun: true, pthreadPoolSize: threads - 1, locateFile: (p) => new URL(p, base).href, printErr: (...a) => said.push(a.join(" ")) }));
+    const said = [], core = await t("core", () => create({ noInitialRun: true, /* Each of the four models of a voice has threads of its own, and they cannot be made while this one waits. */ pthreadPoolSize: 4 * (threads - 1), locateFile: (p) => new URL(p, base).href, printErr: (...a) => said.push(a.join(" ")) }));
     const call = (name, types, args) => { const bad = core.ccall(name, "number", types, args), at = core._vv_result() >>> 0, made = core.HEAPU8.slice(at, at + core._vv_result_length()); if (bad) throw new Error(`${name}: ${text(made)} ${said.join("\n")}`); return made; };
     core.FS.writeFile("/libvoicevox_onnxruntime.so", files.so);
     await t("onnxruntime", () => call("vv_start", ["string", "number"], ["/libvoicevox_onnxruntime.so", threads]));
