@@ -22,7 +22,7 @@ jobs:
           path: |
             build/libvoicevox_onnxruntime.so
             build/*.onnxruntime.txt
-          key: onnxruntime-${{ hashFiles('build-onnxruntime.sh', 'patches/onnxruntime-em-asm.patch') }}
+          key: onnxruntime-${{ hashFiles('build-onnxruntime.sh', 'patches/onnxruntime-*.patch') }}
       - if: steps.runtime.outputs.cache-hit != 'true'
         run: ./build-onnxruntime.sh
       # Kept at once, so that a failure further down does not cost it.

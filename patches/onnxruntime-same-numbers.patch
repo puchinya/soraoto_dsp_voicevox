@@ -1,0 +1,29 @@
+diff --git a/onnxruntime/core/framework/random_seed.cc b/onnxruntime/core/framework/random_seed.cc
+index 1951f88..ca3e6c2 100644
+--- a/onnxruntime/core/framework/random_seed.cc
++++ b/onnxruntime/core/framework/random_seed.cc
+@@ -15,7 +15,7 @@ namespace utils {
+ #pragma warning(push)
+ #pragma warning(disable : 26426)
+ #endif
+-static std::atomic<int64_t> g_random_seed(std::chrono::system_clock::now().time_since_epoch().count());
++static std::atomic<int64_t> g_random_seed(1);
+ #if defined(_MSC_VER) && !defined(__clang__)
+ #pragma warning(pop)
+ #endif
+diff --git a/onnxruntime/core/providers/cpu/generator/random.cc b/onnxruntime/core/providers/cpu/generator/random.cc
+index 091b01b..545284f 100644
+--- a/onnxruntime/core/providers/cpu/generator/random.cc
++++ b/onnxruntime/core/providers/cpu/generator/random.cc
+@@ -169,8 +169,9 @@ Status RandomNormalLike::Compute(OpKernelContext* ctx) const {
+                            "Could not infer data type from input tensor with data type ",
+                            X.DataType());
+ 
+-  std::lock_guard<std::mutex> l(generator_mutex_);
+-  status = RandomNormalCompute(mean_, scale_, generator_, dtype, *Y);
++  // soraoto: every run begins with the same numbers, so that the same song always sounds the same.
++  auto generator = generator_;
++  status = RandomNormalCompute(mean_, scale_, generator, dtype, *Y);
+ 
+   return status;
+ }

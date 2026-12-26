@@ -9,7 +9,7 @@ mkdir -p build
 if [ ! -d build/onnxruntime ]; then
   git clone --quiet --depth 1 --branch "$VERSION" --recurse-submodules --shallow-submodules https://github.com/microsoft/onnxruntime build/onnxruntime
   [ "$(git -C build/onnxruntime rev-parse HEAD)" = "$COMMIT" ] || { echo "the tag $VERSION is at another commit: $(git -C build/onnxruntime rev-parse HEAD)" >&2; exit 1; }
-  git -C build/onnxruntime apply "$root/patches/onnxruntime-em-asm.patch"
+  git -C build/onnxruntime apply "$root/patches/onnxruntime-em-asm.patch" "$root/patches/onnxruntime-same-numbers.patch"
 fi
 cd build/onnxruntime
 # Rust always links wasm32-unknown-emscripten with these exceptions.
