@@ -1,0 +1,16 @@
+--- a/crates/voicevox_core/src/core/infer/runtimes/onnxruntime.rs
++++ b/crates/voicevox_core/src/core/infer/runtimes/onnxruntime.rs
+@@ -189,7 +189,12 @@ fn setup(
+     #[cfg(target_os = "emscripten")]
+     let builder = builder.with_global_thread_pool(
+         ort::environment::GlobalThreadPoolOptions::default()
+-            .with_intra_threads(1 /* TODO: Replace */)?
++            .with_intra_threads(
++                std::env::var("SORAOTO_THREADS")
++                    .ok()
++                    .and_then(|n| n.parse().ok())
++                    .unwrap_or(1),
++            )?
+             .with_inter_threads(1)?,
+     );
+ 

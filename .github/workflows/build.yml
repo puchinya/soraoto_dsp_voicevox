@@ -1,0 +1,51 @@
+# Builds ONNX Runtime and VOICEVOX CORE as WebAssembly. Nothing is released.
+name: build
+on:
+  push:
+    branches: [main, "codex/**"]
+    paths-ignore: ["**.md", "measure/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: runtime
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            build/libvoicevox_onnxruntime.so
+            build/*.onnxruntime.txt
+          key: onnxruntime-${{ hashFiles('build-onnxruntime.sh', 'patches/onnxruntime-em-asm.patch') }}
+      - if: steps.runtime.outputs.cache-hit != 'true'
+        run: ./build-onnxruntime.sh
+      # Kept at once, so that a failure further down does not cost it.
+      - if: steps.runtime.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            build/libvoicevox_onnxruntime.so
+            build/*.onnxruntime.txt
+          key: ${{ steps.runtime.outputs.cache-primary-key }}
+      - name: Emscripten and Rust
+        run: |
+          git init --quiet build/emsdk
+          git -C build/emsdk fetch --quiet --depth 1 https://github.com/emscripten-core/emsdk 419021fa040428bc69ef1559b325addb8e10211f
+          git -C build/emsdk checkout --quiet FETCH_HEAD
+          build/emsdk/emsdk install 4.0.8
+          build/emsdk/emsdk activate 4.0.8
+          rustup toolchain install nightly-2026-12-20 --profile minimal --component rust-src --target wasm32-unknown-emscripten
+      - run: |
+          source build/emsdk/emsdk_env.sh
+          ./build-core.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: voicevox
+          path: build/out
+          retention-days: 14
