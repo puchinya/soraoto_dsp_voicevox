@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><title>VOICEVOXプラグインの画面案</title>
+<style>
+:root{--bg:#141517;--p1:#1f2124;--p2:#292c30;--p3:#383c41;--ink:#f3f3f0;--dim:#a6aab0;--acc:#ff6b4a;--good:#7fcf9b;--warn:#e9c25a;--c:#8fd18a}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,"Hiragino Sans",sans-serif;padding:0}
+section{padding:26px;width:1080px}h1{font-size:20px;margin-bottom:4px}.lead{color:var(--dim);margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}.cap{font-weight:700;margin-bottom:8px}
+.card{background:var(--p1);border:1px solid var(--p3);border-radius:12px;overflow:hidden}
+.head{display:flex;gap:8px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--p3)}.head b{font-size:16px;flex:1}
+.b{background:var(--p2);border:1px solid var(--p3);border-radius:7px;padding:5px 11px;color:var(--ink);font-size:13px;white-space:nowrap;display:inline-block}.go{background:var(--acc);color:#17181a;font-weight:700;border-color:var(--acc)}.no{opacity:.45}
+.tabs{display:flex;gap:4px;padding:10px 16px 0}.tabs span{padding:7px 14px;border-radius:8px 8px 0 0;color:var(--dim)}.tabs .on{background:var(--p2);color:var(--ink);font-weight:700;box-shadow:inset 0 2px var(--c)}
+.in{padding:16px;display:grid;gap:16px}.g{background:#26292c;border-radius:10px;padding:14px;display:grid;gap:12px}.g h3{font-size:13px;color:var(--dim);font-weight:600}
+.row{display:flex;gap:12px;align-items:center}.row>.f{flex:1;min-width:0}.sel{background:var(--p1);border:1px solid var(--p3);border-radius:7px;padding:8px 12px;display:flex;justify-content:space-between}.sel:after{content:"▾";color:var(--dim)}
+label,.s{font-size:12px;color:var(--dim)}.knobs{display:flex;justify-content:space-around;text-align:center}.k{width:58px;height:58px;border-radius:50%;margin:4px auto;background:radial-gradient(#3a3e43 58%,transparent 59%),conic-gradient(from 225deg,var(--c) var(--v),#4a4e53 0 270deg,transparent 0);position:relative}
+.k:after{content:"";position:absolute;left:28px;top:12px;width:2px;height:13px;background:#fff;transform-origin:1px 17px;transform:rotate(calc(var(--v) - 135deg))}
+.v{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--p3)}.v:first-child{border:0;padding-top:0}.v b{display:block}.ok{color:var(--good)}.w{color:var(--warn)}a{color:#a9b4ff}
+.bar{height:7px;background:var(--p3);border-radius:4px;overflow:hidden;grid-column:1/-1}.bar i{display:block;height:100%;width:62%;background:var(--c)}
+.terms{background:var(--bg);border-radius:8px;padding:12px;height:128px;color:var(--dim);border:1px solid var(--p3)}.dlg{padding:20px;display:grid;gap:14px;box-shadow:0 14px 44px #0009}.dlg h2{font-size:18px}.end{display:flex;justify-content:flex-end;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start}.chk i{width:18px;height:18px;border-radius:4px;background:var(--c);color:#17181a;font:700 13px/18px sans-serif;text-align:center;flex:none;margin-top:2px}
+.credit{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:8px;padding:9px 12px}.credit span{flex:1}
+</style>
+<section id="s1"><h1>1. 音源の画面</h1><p class="lead">トラックの「音」に出る、専用の画面。タブで「歌い方」と「声と規約」を切り替える。</p>
+<div class="two"><div><p class="cap">歌い方</p><div class="card"><div class="head"><b>VOICEVOX</b><span class="b">プリセット ▾</span><span class="b">すべての設定</span></div><div class="tabs"><span class="on">歌い方</span><span>声と規約</span></div>
+<div class="in"><div class="g"><h3>声</h3><div class="row"><div class="f"><label>歌う声</label><div class="sel">キャラクターA(ノーマル)</div></div><div class="f"><label>歌い方の手本</label><div class="sel">手本 1</div></div></div><p class="s">手本は、音の高さの動きと強弱を作ります。声の質は「歌う声」で決まります。</p></div>
+<div class="g"><h3>調整</h3><div class="knobs"><div><label>音域</label><div class="k" style="--v:135deg"></div>0 半音</div><div><label>抑揚</label><div class="k" style="--v:150deg"></div>110 %</div><div><label>強弱</label><div class="k" style="--v:135deg"></div>100 %</div><div><label>音量</label><div class="k" style="--v:200deg"></div>0.0 dB</div></div><p class="s">音符ごとの歌詞とピッチは、ピアノロールの歌の編集モードで直します。</p></div>
+<div><label>作品に載せるクレジット</label><div class="credit"><span>VOICEVOX:キャラクターA</span><span class="b" style="flex:none">コピー</span></div></div></div></div></div>
+<div><p class="cap">声と規約</p><div class="card"><div class="head"><b>VOICEVOX</b><span class="b">プリセット ▾</span><span class="b">すべての設定</span></div><div class="tabs"><span>歌い方</span><span class="on">声と規約</span></div>
+<div class="in"><div>
+<div class="v"><div><b>音声モデル 1</b><span class="s">キャラクターA、B ・ 59 MB</span></div><div class="ok">✓ 追加済み</div><div class="s">規約に同意: 2026-12-26</div><div><span class="b">規約を読む</span> <span class="b">削除</span></div></div>
+<div class="v"><div><b>音声モデル 2</b><span class="s">キャラクターC ・ 118 MB</span></div><div><span class="b">取り消す</span></div><div class="s">ダウンロード中 73 / 118 MB</div><div class="s">62 %</div><div class="bar"><i></i></div></div>
+<div class="v"><div><b>音声モデル 3</b><span class="s">キャラクターD、E ・ 60 MB</span></div><div><span class="b go">規約を見て入手</span></div></div>
+<div class="v"><div><b style="color:var(--dim)">音声モデル 4</b><span class="s">キャラクターF ・ 57 MB</span></div><div><span class="b no">入手できません</span></div><div class="s w" style="grid-column:1/-1">⚠ このモデルを読む部品のブラウザ版が、まだ公開されていません。</div></div></div>
+<div class="row"><span class="b">手元の .vvm を追加…</span><span class="s f">この端末の空き: 4.2 GB</span></div></div></div></div></div></section>
+<section id="s2"><h1>2. 規約の確認</h1><p class="lead">同意するまで、音声モデルはダウンロードしない。同意した規約は保存し、通信がなくても読める。</p>
+<div class="two"><div><p class="cap">ダウンロードする前</p><div class="card dlg"><h2>音声モデル 3 の規約</h2><p class="s">60 MB ・ 入手元: github.com/VOICEVOX</p><div class="terms">音声モデルの利用規約の全文がここに出ます。<br>スクロールして最後まで読めます。</div>
+<div><b>キャラクターごとの規約</b><br><a>キャラクターD の規約 ↗</a><br><a>キャラクターE の規約 ↗</a></div><p class="s">作品を公開するときは「VOICEVOX:キャラクターD」のように、使った声のクレジットを書きます。</p>
+<div class="chk"><i>✓</i><span>音声モデルとキャラクターの規約を読み、同意します</span></div><div class="end"><span class="b">やめる</span><span class="b go">同意してダウンロード</span></div></div></div>
+<div><p class="cap">ダウンロードした後(「規約を読む」)</p><div class="card dlg"><h2>音声モデル 1 の規約</h2><p class="s">2026-12-26 に同意 ・ 保存した文を表示しています</p><div class="terms" style="height:176px">同意したときの規約の全文がここに出ます。</div><div><b>キャラクターごとの規約</b><br><a>キャラクターA の規約 ↗</a><br><a>キャラクターB の規約 ↗</a></div><div class="credit"><span>VOICEVOX:キャラクターA</span><span class="b" style="flex:none">コピー</span></div><div class="end"><span class="b">今の規約をサイトで開く ↗</span><span class="b go">閉じる</span></div></div></div></div></section>
+<section id="s3"><h1>3. プラグインの一覧から入れる</h1><p class="lead">起動時には取得しない。利用者が選んだときにだけ、GitHubのReleaseから取得する。</p>
+<div class="two"><div><p class="cap">左の「プラグイン」タブ</p><div class="card in"><div><p class="s">▾ 標準</p><div class="v" style="border:0"><div><b>SuperSynth</b><span class="s">0.1.0</span></div><span class="ok">✓</span></div><div class="v"><div><b>Soraoto Drum Machine</b><span class="s">0.1.0</span></div><span class="ok">✓</span></div></div>
+<div><p class="s">▾ 追加できるプラグイン</p><div class="v" style="border:0"><div><b>VOICEVOX(非公式)</b><span class="s">歌声の音源。声は、入れた後に選びます</span><br><span class="s">0.1.0 ・ 大きさ ・ ライセンス</span></div><div><span class="b go">入れる</span></div></div></div><div><p class="s">▾ ユーザー</p><p class="s">追加したプラグイン、ファイル、プリセットがここに入ります</p></div></div></div>
+<div style="display:grid;gap:20px"><div><p class="cap">まだ入っていないプラグインを使う曲を開いたとき</p><div class="card dlg"><h2>この曲は VOICEVOX を使います</h2><p>入れるまで「ボーカル」は鳴りません。ほかのトラックは鳴ります。</p><div class="end"><span class="b">あとで</span><span class="b go">プラグインを入れる</span></div></div></div>
+<div><p class="cap">声がまだ1つもないとき</p><div class="card"><div class="head"><b>VOICEVOX</b></div><div class="in" style="text-align:center;padding:30px 20px"><b>まず、歌う声を入れてください</b><p class="s">声は同梱していません。規約を確かめてから入手します。</p><div><span class="b go">声を選ぶ</span> <span class="b">手元の .vvm を追加…</span></div></div></div></div></div></div></section></html>
